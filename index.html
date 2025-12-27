@@ -1,0 +1,784 @@
+<html lang="en"><head>
+  <meta charset="UTF-8">
+ 
+  <title>Christmas Choices</title>
+
+<style>
+:root{
+      --bg:#081226;
+      --card:#0f2740;
+      --ice:#bfe6ff;
+      --accent:#d3817b;
+      --glass: rgba(255,255,255,0.06);
+      --muted: rgba(255, 255, 255, 0.801);
+      --gold: #ffd166;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Montserrat',system-ui,Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(59,105,160,0.16), transparent 5%),
+                  radial-gradient(900px 400px at 90% 90%, rgba(123,211,137,0.06), transparent 10%),
+                  var(--bg);
+      color: #eaf6ff;
+      -webkit-font-smoothing:antialiased;
+      display:flex;
+      align-items:direct-start;
+      justify-content:center;
+      padding:32px;
+        overflow-x: hidden; /* voorkomt scrollbar */
+			min-height:100vh;
+    }
+
+    /* Beide lagen vullen het scherm */
+body {
+  margin: 0;
+
+}
+
+.bg1, .bg2 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 2s ease;
+}
+
+/* Eerste afbeelding zichtbaar */
+.bg1 {
+  background-image: url('https://iili.io/fukJEYu.png');
+  opacity: 1;
+}
+
+/* Tweede afbeelding onzichtbaar */
+.bg2 {
+  background-image: url('https://iili.io/fukJMpj.png');
+  opacity: 0;
+}
+
+
+
+
+    /* santa sleigh */
+
+    /* Positie buiten beeld */
+.sleigh {
+  width: 870px;
+  height: 250px;
+  position: absolute;
+  top: 40%;
+  right: -400px;     /* start buiten beeld */
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Animatie */
+@keyframes flyIn {
+  0% {
+    right: -400px;
+    transform: translateY(-50%) scale(0.7) rotate(5deg);
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  70% {
+    transform: translateY(-60%) scale(1.05);
+  }
+
+  100% {
+    right: 60%;
+    transform: translateY(-50%) scale(1) rotate(-2deg);
+    opacity: 1;
+  }
+}
+
+.sleigh.animate {
+  animation: flyIn 5s ease-out forwards;
+}
+
+/* countdown cards */
+  .wrap{
+    display:flex;
+    gap:28px;
+    align-items:center;
+    justify-content:center;
+    padding:48px;
+    flex-wrap:wrap;
+  }
+
+
+
+  .title{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-bottom:10px;
+  }
+  .icon{
+    width:48px;height:48px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    background: linear-gradient(135deg, rgba(125,211,252,0.12), rgba(124,58,237,0.08));
+    font-size:22px;
+    color:var(--accent);
+    box-shadow: inset 0 -6px 18px rgba(0,0,0,0.25);
+  }
+  h2{font-size:18px;margin:0}
+  p.small{color:var(--muted);margin:6px 0 14px;font-size:13px}
+
+  .count{
+    display:flex;
+    gap:10px;
+    justify-content:space-between;
+    margin-bottom:16px;
+  }
+  .unit{
+    background:var(--glass);
+    border-radius:10px;
+    padding:12px;
+    text-align:center;
+    flex:1;
+    min-width:56px;
+  }
+  .num{
+    font-size:22px;font-weight:700;
+    line-height:1;
+  }
+  .label{font-size:11px;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:0.08em}
+
+  .meta{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+  .progress{
+    height:8px;border-radius:999px;background:rgba(255,255,255,0.03);overflow:hidden;margin-top:10px;
+  }
+  .bar{
+    height:100%;width:0%;
+    background:linear-gradient(90deg,var(--accent), #8b5cf6);
+    transition:width 600ms linear;
+  }
+/* end countdown cards */
+
+/* scene */
+
+    .scene{
+      width:100%;
+      max-width:980px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:24px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      position:relative;
+   
+    }
+
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px;
+    }
+
+    .title{
+      display:flex;
+      gap:12px;
+      align-items:baseline;
+    }
+    .title h1{
+      margin:0;
+      font-family: 'Montserrat',system-ui,Arial;
+      font-weight:700;
+      letter-spacing:0.4px;
+      font-size:28px;
+      color:var(--ice);
+    }
+    .title span{font-size:13px;color:var(--muted)}
+
+    .controls{display:flex;gap:8px;align-items:center}
+    .btn{
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,0.03);
+      padding:8px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      color:var(--ice);
+      backdrop-filter: blur(6px);
+    }
+    .btn:active{transform:translateY(1px)}
+
+    .btn:hover{transform:translateY(-6px);box-shadow: 4px 8px 40px rgba(228, 1, 1, 0.904);}
+
+    /* calendar */
+    .calendar{
+      margin-top: 1rem;
+      display:grid;
+      grid-template-columns: repeat(7,1fr);
+      gap:10px;
+      align-items:start;
+    }
+
+    .weekday{
+      text-align:center;
+      font-size:12px;
+      color:var(--muted);
+      padding:8px 6px;
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+
+    .day{
+      min-height:96px;
+      background: linear-gradient(180deg, rgba(139, 193, 255, 0.637), rgba(63, 54, 54, 0.637));
+      border-radius:10px;
+      padding:10px;
+      position:relative;
+      overflow:visible;
+      transition:transform .22s ease, box-shadow .22s ease;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      cursor: pointer;
+    }
+    .day:hover{transform:translateY(-6px);box-shadow: 4px 8px 40px rgba(228, 1, 1, 0.904);}
+
+    .day .num{
+      font-weight:700;
+      font-size:18px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+      color:var(--ice);
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .day .note{
+      margin-top:8px;font-size:13px;color:var(--muted);opacity:0.95
+    }
+
+    /* empty day placeholder */
+    /*.empty{background:transparent;border:0;box-shadow:none;}*/
+
+    /* special: Christmas */
+    .christmas{
+      background-image: url('https://iili.io/fukJ12e.png');background-position: center;background-size:cover;
+      box-shadow: 0 6px 20px rgba(255,209,102,0.04);
+      position:relative;
+      overflow:visible;
+    }
+
+    .christmas .tag{display:inline-block;margin-top:8px;border-radius:999px;background:rgba(255,255,255,0.04);font-size:12px;font-weight:700;color:var(--ice);text-shadow:1px 1px 2px rgba(0,0,0,0.8)}  
+
+/* new years eve */
+    .newyears {
+  background-image: url('https://iili.io/fukJGkb.png');background-position: center;background-size:cover; 
+  color: gold;
+  border: 1px solid rgb(241, 241, 238);
+}
+
+.newyears .tag {
+  font-weight: bold;
+  margin-top: 6px;
+  color: var(--ice);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+ .january.newyear{
+      background-image: url('https://iili.io/fukJaBS.png');background-position: center;background-size:cover;
+      box-shadow: 0 6px 20px rgba(255,209,102,0.04);
+      position:relative;
+      overflow:visible;
+    }
+
+/* new years day */
+.newyear .tag {
+  font-weight: bold;
+  margin-top: 6px;
+  color: var(--ice);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+
+    /* small decorations */
+    .snowflake{
+      position:absolute;pointer-events:none;z-index:2;mix-blend-mode:screen
+    }
+
+    /* footer */
+    .legend{display:flex;gap:10px;align-items:center;margin-top:16px}
+    .legend .dot{width:12px;height:12px;border-radius:3px}
+    .legend .item{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+
+    /* modal */
+    .modal{
+      position:fixed;inset:0;display:grid;place-items:center;z-index:40;
+      background: linear-gradient(180deg, rgba(2,10,26,0.6), rgba(2,10,26,0.75));
+      opacity:0;pointer-events:none;transition:opacity .22s ease;
+    }
+    .modal.show{opacity:1;pointer-events:auto;backdrop-filter: blur(6px);}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;padding:22px;min-width:260px;max-width:420px;border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 18px 60px rgba(0,0,0,0.6);
+      text-align:center
+    }
+
+    .close{transform:translateY(-6px);margin-top:14px;padding:8px 12px;border-radius:10px;background:var(--glass);cursor:pointer;color:var(--ice);}
+    .close:hover{transform:translateY(-6px);box-shadow: 4px 8px 40px rgba(228, 1, 1, 0.904);}
+
+    .christmas-card{ /*countdown*/
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;padding:22px;min-width:260px;max-width:420px;border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 18px 60px rgba(0,0,0,0.6);
+      text-align:center
+    }
+
+
+    /* responsive */
+    @media (max-width:720px){
+      .scene{padding:18px}
+      .day{min-height:78px}
+          .calendar{
+      grid-template-columns: repeat(3,1fr);
+    }
+			.wrap{padding-top:40px;
+			}
+			  .sleigh {
+    top: 55%;
+    transform: translateY(-50%) scale(0.8);
+  }
+    }
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&amp;family=Playfair+Display:wght@400;700&amp;display=swap" rel="stylesheet">
+    <div class="bg1" style="opacity: 0;"></div>
+  <div class="bg2" style="opacity: 1;"></div>
+  <!-- santa sleigh -->
+  <div class="sleigh-container">
+  <img src="https://iili.io/fukJl49.png" class="sleigh animate" id="sleigh">
+</div>
+<!-- scene container -->
+  <div class="scene">
+    <header>
+      <div class="title">
+        <h1>December 2025</h1>
+        <span>Winter calendar • cozy days &amp; a sprinkle of snow</span>
+      </div>
+      <div class="controls">
+        <button class="btn" id="todayBtn">Highlight Today</button>
+        <button class="btn" id="resetBtn">Reset</button>
+      </div>
+         </header>
+
+<!-- christmas countdown  new year countdown-->
+       <div class="wrap">
+    <div class="christmas-card" id="christmasCard" aria-live="polite">
+      <div class="title">
+        <div class="icon"></div>
+        <div>
+          <h2>Christmas Countdown</h2>
+          <p class="small" id="christmasTarget">Target: Παρ 25 Δεκ 2026, 12:00:00 π.μ.</p>
+        </div>
+      </div>
+
+      <div class="count" id="christmasUnits" role="group" aria-label="Christmas countdown">
+        <div class="unit"><div class="num" id="c-days">362</div><div class="label">Days</div></div>
+        <div class="unit"><div class="num" id="c-hours">06</div><div class="label">Hours</div></div>
+        <div class="unit"><div class="num" id="c-mins">11</div><div class="label">Min</div></div>
+        <div class="unit"><div class="num" id="c-secs">52</div><div class="label">Sec</div></div>
+      </div>
+
+      <div class="meta">
+        <div id="christmasStatus">Remaining: 362d 06h</div>
+        <div id="christmasLocal">Timezone: Europe/Athens</div>
+      </div>
+      <div class="progress" aria-hidden="true" title="progress to event">
+        <div class="bar" id="c-bar" style="width: 0.751166%;"></div>
+      </div>
+    </div>
+
+    <div class="card" id="newyearCard" aria-live="polite">
+      <div class="title">
+        <div class="icon"></div>
+        <div>
+          <h2>New Year Countdown</h2>
+          <p class="small" id="newyearTarget">Target: Πέμ 1 Ιαν 2026, 12:00:00 π.μ.</p>
+        </div>
+      </div>
+
+      <div class="count" id="newyearUnits" role="group" aria-label="New Year countdown">
+        <div class="unit"><div class="num" id="n-days">4</div><div class="label">Days</div></div>
+        <div class="unit"><div class="num" id="n-hours">06</div><div class="label">Hours</div></div>
+        <div class="unit"><div class="num" id="n-mins">11</div><div class="label">Min</div></div>
+        <div class="unit"><div class="num" id="n-secs">52</div><div class="label">Sec</div></div>
+      </div>
+
+      <div class="meta">
+        <div id="newyearStatus">Remaining: 4d 06h</div>
+        <div id="newyearLocal">Timezone: Europe/Athens</div>
+      </div>
+      <div class="progress" aria-hidden="true" title="progress to event">
+        <div class="bar" id="n-bar" style="width: 98.8334%;"></div>
+      </div>
+    </div>
+  </div>
+<span id="tzName">Europe/Athens</span>
+<br>
+<!-- end countdown cards -->
+ 
+
+    <div class="calendar" id="calendar">
+      <!-- weekdays -->
+      <div class="weekday">Mon</div>
+      <div class="weekday">Tue</div>
+      <div class="weekday">Wed</div>
+      <div class="weekday">Thu</div>
+      <div class="weekday">Fri</div>
+      <div class="weekday">Sat</div>
+      <div class="weekday">Sun</div>
+      <!-- days injected by JS -->
+    <button class="day" type="button" data-day="1" data-month="Dec"><div class="num"><strong>1</strong></div><div class="note">Hello December!</div></button><button class="day" type="button" data-day="2" data-month="Dec"><div class="num"><strong>2</strong></div></button><button class="day" type="button" data-day="3" data-month="Dec"><div class="num"><strong>3</strong></div></button><button class="day" type="button" data-day="4" data-month="Dec"><div class="num"><strong>4</strong></div></button><button class="day" type="button" data-day="5" data-month="Dec"><div class="num"><strong>5</strong></div><div class="note">Light a candle tonight.</div></button><button class="day" type="button" data-day="6" data-month="Dec"><div class="num"><strong>6</strong></div></button><button class="day" type="button" data-day="7" data-month="Dec"><div class="num"><strong>7</strong></div></button><button class="day" type="button" data-day="8" data-month="Dec"><div class="num"><strong>8</strong></div></button><button class="day" type="button" data-day="9" data-month="Dec"><div class="num"><strong>9</strong></div></button><button class="day" type="button" data-day="10" data-month="Dec"><div class="num"><strong>10</strong></div></button><button class="day" type="button" data-day="11" data-month="Dec"><div class="num"><strong>11</strong></div></button><button class="day" type="button" data-day="12" data-month="Dec"><div class="num"><strong>12</strong></div></button><button class="day" type="button" data-day="13" data-month="Dec"><div class="num"><strong>13</strong></div></button><button class="day" type="button" data-day="14" data-month="Dec"><div class="num"><strong>14</strong></div></button><button class="day" type="button" data-day="15" data-month="Dec"><div class="num"><strong>15</strong></div></button><button class="day" type="button" data-day="16" data-month="Dec"><div class="num"><strong>16</strong></div></button><button class="day" type="button" data-day="17" data-month="Dec"><div class="num"><strong>17</strong></div></button><button class="day" type="button" data-day="18" data-month="Dec"><div class="num"><strong>18</strong></div></button><button class="day" type="button" data-day="19" data-month="Dec"><div class="num"><strong>19</strong></div></button><button class="day" type="button" data-day="20" data-month="Dec"><div class="num"><strong>20</strong></div></button><button class="day" type="button" data-day="21" data-month="Dec"><div class="num"><strong>21</strong></div></button><button class="day" type="button" data-day="22" data-month="Dec"><div class="num"><strong>22</strong></div></button><button class="day" type="button" data-day="23" data-month="Dec"><div class="num"><strong>23</strong></div></button><button class="day" type="button" data-day="24" data-month="Dec"><div class="num"><strong>24</strong></div><div class="note">Prepare for tomorrow.</div></button><button class="day christmas" type="button" data-day="25" data-month="Dec"><div class="num"><strong>25</strong></div><div class="tag">Christmas</div></button><button class="day" type="button" data-day="26" data-month="Dec"><div class="num"><strong>26</strong></div></button><button class="day" type="button" data-day="27" data-month="Dec"><div class="num"><strong>27</strong></div></button><button class="day" type="button" data-day="28" data-month="Dec"><div class="num"><strong>28</strong></div></button><button class="day" type="button" data-day="29" data-month="Dec"><div class="num"><strong>29</strong></div></button><button class="day" type="button" data-day="30" data-month="Dec"><div class="num"><strong>30</strong></div></button><button class="day newyears" type="button" data-day="31" data-month="Dec"><div class="num"><strong>31</strong></div><div class="tag">New Year's Eve</div></button><button class="day january newyear" type="button" data-day="1" data-month="Jan"><div class="num"><strong>1</strong></div><div class="tag">New Year's Day</div><div class="note"></div></button><button class="day january" type="button" data-day="2" data-month="Jan"><div class="num"><strong>2</strong></div></button><button class="day january" type="button" data-day="3" data-month="Jan"><div class="num"><strong>3</strong></div></button><button class="day january" type="button" data-day="4" data-month="Jan"><div class="num"><strong>4</strong></div></button><button class="day january" type="button" data-day="5" data-month="Jan"><div class="num"><strong>5</strong></div></button><button class="day january" type="button" data-day="6" data-month="Jan"><div class="num"><strong>6</strong></div></button><button class="day january" type="button" data-day="7" data-month="Jan"><div class="num"><strong>7</strong></div></button><button class="day january" type="button" data-day="8" data-month="Jan"><div class="num"><strong>8</strong></div></button><button class="day january" type="button" data-day="9" data-month="Jan"><div class="num"><strong>9</strong></div></button><button class="day january" type="button" data-day="10" data-month="Jan"><div class="num"><strong>10</strong></div></button><button class="day january" type="button" data-day="11" data-month="Jan"><div class="num"><strong>11</strong></div></button></div>
+
+    <div class="legend">
+      <div class="item"><span class="dot" style="background:linear-gradient(180deg,#ffd166,#ffb84d);"></span> <span style="color:var(--muted)">Christmas</span></div>
+      <div class="item"><span class="dot" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.03);width:12px;height:12px;border-radius:3px"></span> <span style="color:var(--muted)">Regular day</span></div>
+    </div>
+  </div>
+
+  <!-- snow SVG decorations -->
+  <svg class="snowflake" width="0" height="0" style="position:fixed;top:0;left:0;">
+    <defs>
+      <g id="flake">
+        <circle cx="6" cy="6" r="1.8" fill="white" opacity="0.9"></circle>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="card" role="dialog" aria-modal="true">
+      <h2 id="modalTitle">Day</h2>
+      <p id="modalText">Lovely winter note.</p>
+      <button class="close" id="closeModal">Close</button>
+    </div>
+  </div>
+  
+    <script id="rendered-js">
+// ----------------------
+// Body background switch
+// ----------------------
+setTimeout(() => {
+  document.querySelector('.bg1').style.opacity = 0;
+  document.querySelector('.bg2').style.opacity = 1;
+}, 5000);
+
+
+// ----------------------
+// Calendar generation + modal + buttons (ALLES IN ÉÉN IIFE)
+// ----------------------
+(function () {
+  const calendar = document.getElementById('calendar');
+  if (!calendar) return;
+
+  const decYear = 2025;
+  const decMonth = 11;
+  const janYear = 2026;
+  const janMonth = 0;
+
+  const decDays = 31;
+  const firstDecDay = new Date(decYear, decMonth, 1).getDay();
+  const decStartIndex = firstDecDay === 0 ? 6 : firstDecDay - 1;
+
+  // lege slots
+  for (let i = 0; i < decStartIndex; i++) {
+    const div = document.createElement('div');
+    div.className = 'day empty';
+    calendar.appendChild(div);
+  }
+
+  // ---- DECEMBER ----
+  for (let d = 1; d <= decDays; d++) {
+    const el = document.createElement('button');
+    el.className = 'day';
+    el.type = 'button';
+    el.setAttribute('data-day', d);
+    el.setAttribute('data-month', 'Dec');
+
+    const num = document.createElement('div');
+    num.className = 'num';
+    num.innerHTML = `<strong>${d}</strong>`;
+    el.appendChild(num);
+
+    if (d === 1) el.appendChild(note('Hello December!'));
+    if (d === 5) el.appendChild(note('Light a candle tonight.'));
+    if (d === 24) el.appendChild(note('Prepare for tomorrow.'));
+
+    if (d === 25) el.appendChild(tag(el, 'christmas', 'Christmas'));
+    if (d === 31) el.appendChild(tag(el, 'newyears', "New Year's Eve"));
+
+    el.addEventListener('click', onDayClick);
+    calendar.appendChild(el);
+  }
+
+  // ---- JANUARI ----
+  for (let d = 1; d <= 11; d++) {
+    const el = document.createElement('button');
+    el.className = 'day january';
+    el.type = 'button';
+    el.setAttribute('data-day', d);
+    el.setAttribute('data-month', 'Jan');
+
+    const num = document.createElement('div');
+    num.className = 'num';
+    num.innerHTML = `<strong>${d}</strong>`;
+    el.appendChild(num);
+
+    if (d === 1) {
+      el.appendChild(tag(el, 'newyear', "New Year's Day"));
+      el.appendChild(note(''));
+    }
+
+    el.addEventListener('click', onDayClick);
+    calendar.appendChild(el);
+  }
+
+  // ✅ GRID altijd 42
+  const need = 42 - calendar.querySelectorAll('.day').length;
+  for (let i = 0; i < need; i++) {
+    const div = document.createElement('div');
+    div.className = 'day empty';
+    calendar.appendChild(div);
+  }
+
+  // ----------------------
+  // Modal handling
+  // ----------------------
+  const modal = document.getElementById('modal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalText = document.getElementById('modalText');
+  const closeModal = document.getElementById('closeModal');
+
+  function onDayClick() {
+    const day = +this.getAttribute('data-day');
+    const month = this.getAttribute('data-month');
+    const year = month === 'Dec' ? decYear : janYear;
+
+    modalTitle.textContent = `${month} ${day}, ${year}`;
+
+    if (month === 'Dec' && day === 25) {
+      modalText.innerHTML = `Merry Christmas! 🎄`;
+
+    } else if (month === 'Dec' && day === 31) {
+      modalText.textContent = `New Year's Eve! 🎉`;
+
+    } else if (month === 'Jan' && day === 1) {
+      modalText.innerHTML = `Happy New Year's Day! <br/>Visiting family, and have a peaceful day.`;
+
+    } else {
+      modalText.textContent = `A lovely winter day — ${day} ${month} ${year}.`;
+    }
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden', 'false');
+  }
+
+  closeModal.addEventListener('click', () => {
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden', 'true');
+  });
+
+  modal.addEventListener('click', ev => {
+    if (ev.target === modal) {
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+  });
+
+  // ----------------------
+  // Highlight today
+  // ----------------------
+  document.getElementById('todayBtn').addEventListener('click', () => {
+    const today = new Date();
+    const day = today.getDate();
+    const month = today.toLocaleString('en-US', { month: 'short' });
+
+    const el = calendar.querySelector(`.day[data-day='${day}'][data-month='${month}']`);
+    if (el) {
+      el.style.outline = '3px solid red';
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => el.style.outline = '', 3800);
+    }
+  });
+
+  // ----------------------
+  // Reset button
+  // ----------------------
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    modal.classList.remove('show');
+    calendar.querySelectorAll('.day').forEach(el => {
+      el.style.outline = '';
+    });
+  });
+
+  function note(txt) {
+    const n = document.createElement('div');
+    n.className = 'note';
+    n.textContent = txt;
+    return n;
+  }
+
+  function tag(el, cls, txt) {
+    el.classList.add(cls);
+    const t = document.createElement('div');
+    t.className = 'tag';
+    t.textContent = txt;
+    return t;
+  }
+
+})();
+
+
+// ----------------------
+// ✅ Ultra-constante sneeuw
+// ----------------------
+(function () {
+  const body = document.body;
+  const START_SNOW = 50;
+  const SNOW_PER_SECOND = 20;
+  const FALL_DURATION = 6000;
+
+  function createFlake() {
+    const flake = document.createElement('div');
+    flake.textContent = '❆';
+    flake.style.position = 'fixed';
+    flake.style.top = '-5vh';
+    flake.style.left = Math.random() * 100 + 'vw';
+    flake.style.fontSize = 8 + Math.random() * 20 + 'px';
+    flake.style.opacity = Math.random();
+    flake.style.pointerEvents = 'none';
+    flake.style.zIndex = 9999;
+    body.appendChild(flake);
+
+    let start = null;
+    function anim(ts) {
+      if (!start) start = ts;
+      const p = (ts - start) / FALL_DURATION;
+      flake.style.transform = `translate(0, ${p * 110}vh)`;
+      flake.style.opacity = 1 - p;
+      if (p < 1) requestAnimationFrame(anim);else
+      flake.remove();
+    }
+    requestAnimationFrame(anim);
+  }
+
+  for (let i = 0; i < START_SNOW; i++) createFlake();
+
+  let last = performance.now(),carry = 0;
+  function loop(now) {
+    carry += (now - last) / 1000 * SNOW_PER_SECOND;
+    last = now;
+    while (carry >= 1) {createFlake();carry--;}
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+
+// ----------------------
+// Santa sleigh animation
+// ----------------------
+window.addEventListener("load", () => {
+  document.getElementById("sleigh").classList.add("animate");
+});
+
+
+// Countdown logic
+// ----------------------
+function getLocalTimeZone() {
+  try {return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';}
+  catch (e) {return 'Local';}
+}
+
+function startCountdowns() {
+  const tz = getLocalTimeZone();
+  document.getElementById('tzName').textContent = tz;
+
+  function nextChristmas(now) {
+    let target = new Date(now.getFullYear(), 11, 25, 0, 0, 0, 0);
+    if (now >= target) target = new Date(now.getFullYear() + 1, 11, 25, 0, 0, 0, 0);
+    return target;
+  }
+  function nextNewYear(now) {
+    return new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0, 0);
+  }
+  function formatTargetDate(d) {
+    return d.toLocaleString(undefined, {
+      weekday: 'short', year: 'numeric', month: 'short', day: 'numeric',
+      hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+  }
+
+  function updateOnce() {
+    const now = new Date();
+    const christmas = nextChristmas(now);
+    const newyear = nextNewYear(now);
+
+    document.getElementById('christmasTarget').textContent = `Target: ${formatTargetDate(christmas)}`;
+    document.getElementById('newyearTarget').textContent = `Target: ${formatTargetDate(newyear)}`;
+    document.getElementById('christmasLocal').textContent = `Timezone: ${tz}`;
+    document.getElementById('newyearLocal').textContent = `Timezone: ${tz}`;
+
+    updateDisplay(christmas - now, { days: 'c-days', hours: 'c-hours', mins: 'c-mins', secs: 'c-secs', bar: 'c-bar', status: 'christmasStatus' }, christmas);
+    updateDisplay(newyear - now, { days: 'n-days', hours: 'n-hours', mins: 'n-mins', secs: 'n-secs', bar: 'n-bar', status: 'newyearStatus' }, newyear);
+  }
+
+  function updateDisplay(remainingMs, ids, targetDate) {
+    const totalSec = Math.floor(remainingMs / 1000);
+    const days = Math.floor(totalSec / 86400);
+    const hours = Math.floor(totalSec % 86400 / 3600);
+    const mins = Math.floor(totalSec % 3600 / 60);
+    const secs = totalSec % 60;
+
+    document.getElementById(ids.days).textContent = days.toString();
+    document.getElementById(ids.hours).textContent = String(hours).padStart(2, '0');
+    document.getElementById(ids.mins).textContent = String(mins).padStart(2, '0');
+    document.getElementById(ids.secs).textContent = String(secs).padStart(2, '0');
+
+    const now = new Date();
+    const cycleStart = new Date(targetDate.getFullYear() - 1, targetDate.getMonth(), targetDate.getDate(), 0, 0, 0, 0);
+    const cycleEnd = new Date(targetDate);
+    const pct = Math.min(100, Math.max(0, (now - cycleStart) / (cycleEnd - cycleStart) * 100));
+    const barEl = document.getElementById(ids.bar);
+    if (barEl) barEl.style.width = pct + '%';
+
+    const statusEl = document.getElementById(ids.status);
+    if (statusEl) {
+      statusEl.textContent = remainingMs <= 0 ? 'Happening now!' : `Remaining: ${days}d ${String(hours).padStart(2, '0')}h`;
+    }
+  }
+
+  updateOnce();
+  setInterval(updateOnce, 1000);
+}
+
+startCountdowns();
+//# sourceURL=pen.js
+  </script>
+
+  
+
+
+
+<div style="position: fixed; top: -5vh; left: 70.7973vw; font-size: 18.0269px; opacity: 0.00533333; pointer-events: none; z-index: 9999; transform: translate(0px, 109.413vh);">❆</div><div style="position: fixed; top: -5vh; left: 15.2168vw; font-size: 26.1649px; opacity: 0.0108833; pointer-events: none; z-index: 9999; transform: translate(0px, 108.803vh);">❆</div><div style="position: fixed; top: -5vh; left: 11.995vw; font-size: 9.87296px; opacity: 0.0192167; pointer-events: none; z-index: 9999; transform: translate(0px, 107.886vh);">❆</div><div style="position: fixed; top: -5vh; left: 12.4341vw; font-size: 27.5843px; opacity: 0.0247667; pointer-events: none; z-index: 9999; transform: translate(0px, 107.276vh);">❆</div><div style="position: fixed; top: -5vh; left: 85.0779vw; font-size: 23.4816px; opacity: 0.0303333; pointer-events: none; z-index: 9999; transform: translate(0px, 106.663vh);">❆</div><div style="position: fixed; top: -5vh; left: 78.2878vw; font-size: 19.0041px; opacity: 0.0442167; pointer-events: none; z-index: 9999; transform: translate(0px, 105.136vh);">❆</div><div style="position: fixed; top: -5vh; left: 86.1985vw; font-size: 24.2696px; opacity: 0.0525667; pointer-events: none; z-index: 9999; transform: translate(0px, 104.218vh);">❆</div><div style="position: fixed; top: -5vh; left: 31.3993vw; font-size: 19.2409px; opacity: 0.0609; pointer-events: none; z-index: 9999; transform: translate(0px, 103.301vh);">❆</div><div style="position: fixed; top: -5vh; left: 13.0979vw; font-size: 22.7565px; opacity: 0.0692167; pointer-events: none; z-index: 9999; transform: translate(0px, 102.386vh);">❆</div><div style="position: fixed; top: -5vh; left: 4.65045vw; font-size: 15.4259px; opacity: 0.0747833; pointer-events: none; z-index: 9999; transform: translate(0px, 101.774vh);">❆</div><div style="position: fixed; top: -5vh; left: 0.995302vw; font-size: 24.831px; opacity: 0.0831167; pointer-events: none; z-index: 9999; transform: translate(0px, 100.857vh);">❆</div><div style="position: fixed; top: -5vh; left: 42.0344vw; font-size: 26.0672px; opacity: 0.0886833; pointer-events: none; z-index: 9999; transform: translate(0px, 100.245vh);">❆</div><div style="position: fixed; top: -5vh; left: 71.6554vw; font-size: 11.3959px; opacity: 0.102567; pointer-events: none; z-index: 9999; transform: translate(0px, 98.7177vh);">❆</div><div style="position: fixed; top: -5vh; left: 98.6734vw; font-size: 18.3085px; opacity: 0.1109; pointer-events: none; z-index: 9999; transform: translate(0px, 97.801vh);">❆</div><div style="position: fixed; top: -5vh; left: 39.7839vw; font-size: 11.7331px; opacity: 0.11645; pointer-events: none; z-index: 9999; transform: translate(0px, 97.1905vh);">❆</div><div style="position: fixed; top: -5vh; left: 72.799vw; font-size: 24.1745px; opacity: 0.122033; pointer-events: none; z-index: 9999; transform: translate(0px, 96.5763vh);">❆</div><div style="position: fixed; top: -5vh; left: 76.5222vw; font-size: 23.4184px; opacity: 0.1359; pointer-events: none; z-index: 9999; transform: translate(0px, 95.051vh);">❆</div><div style="position: fixed; top: -5vh; left: 31.9216vw; font-size: 11.6505px; opacity: 0.14145; pointer-events: none; z-index: 9999; transform: translate(0px, 94.4405vh);">❆</div><div style="position: fixed; top: -5vh; left: 30.2784vw; font-size: 12.0565px; opacity: 0.1498; pointer-events: none; z-index: 9999; transform: translate(0px, 93.522vh);">❆</div><div style="position: fixed; top: -5vh; left: 72.019vw; font-size: 16.199px; opacity: 0.1554; pointer-events: none; z-index: 9999; transform: translate(0px, 92.906vh);">❆</div><div style="position: fixed; top: -5vh; left: 73.1368vw; font-size: 22.6346px; opacity: 0.172033; pointer-events: none; z-index: 9999; transform: translate(0px, 91.0763vh);">❆</div><div style="position: fixed; top: -5vh; left: 7.76572vw; font-size: 22.4882px; opacity: 0.177583; pointer-events: none; z-index: 9999; transform: translate(0px, 90.4658vh);">❆</div><div style="position: fixed; top: -5vh; left: 9.61426vw; font-size: 21.0185px; opacity: 0.18315; pointer-events: none; z-index: 9999; transform: translate(0px, 89.8535vh);">❆</div><div style="position: fixed; top: -5vh; left: 57.9173vw; font-size: 19.7247px; opacity: 0.191483; pointer-events: none; z-index: 9999; transform: translate(0px, 88.9368vh);">❆</div><div style="position: fixed; top: -5vh; left: 46.5151vw; font-size: 13.2559px; opacity: 0.19705; pointer-events: none; z-index: 9999; transform: translate(0px, 88.3245vh);">❆</div><div style="position: fixed; top: -5vh; left: 98.885vw; font-size: 23.6961px; opacity: 0.210933; pointer-events: none; z-index: 9999; transform: translate(0px, 86.7973vh);">❆</div><div style="position: fixed; top: -5vh; left: 42.8293vw; font-size: 15.4842px; opacity: 0.21925; pointer-events: none; z-index: 9999; transform: translate(0px, 85.8825vh);">❆</div><div style="position: fixed; top: -5vh; left: 24.8669vw; font-size: 9.14649px; opacity: 0.224817; pointer-events: none; z-index: 9999; transform: translate(0px, 85.2702vh);">❆</div><div style="position: fixed; top: -5vh; left: 64.8833vw; font-size: 16.691px; opacity: 0.23315; pointer-events: none; z-index: 9999; transform: translate(0px, 84.3535vh);">❆</div><div style="position: fixed; top: -5vh; left: 69.0769vw; font-size: 17.2175px; opacity: 0.238717; pointer-events: none; z-index: 9999; transform: translate(0px, 83.7412vh);">❆</div><div style="position: fixed; top: -5vh; left: 6.47885vw; font-size: 9.65372px; opacity: 0.249833; pointer-events: none; z-index: 9999; transform: translate(0px, 82.5183vh);">❆</div><div style="position: fixed; top: -5vh; left: 86.5029vw; font-size: 26.9559px; opacity: 0.258167; pointer-events: none; z-index: 9999; transform: translate(0px, 81.6017vh);">❆</div><div style="position: fixed; top: -5vh; left: 81.2796vw; font-size: 16.357px; opacity: 0.2665; pointer-events: none; z-index: 9999; transform: translate(0px, 80.685vh);">❆</div><div style="position: fixed; top: -5vh; left: 95.4479vw; font-size: 21.0685px; opacity: 0.272067; pointer-events: none; z-index: 9999; transform: translate(0px, 80.0727vh);">❆</div><div style="position: fixed; top: -5vh; left: 48.9838vw; font-size: 15.8966px; opacity: 0.288733; pointer-events: none; z-index: 9999; transform: translate(0px, 78.2393vh);">❆</div><div style="position: fixed; top: -5vh; left: 18.7211vw; font-size: 17.4841px; opacity: 0.294283; pointer-events: none; z-index: 9999; transform: translate(0px, 77.6288vh);">❆</div><div style="position: fixed; top: -5vh; left: 95.6158vw; font-size: 14.8826px; opacity: 0.302617; pointer-events: none; z-index: 9999; transform: translate(0px, 76.7122vh);">❆</div><div style="position: fixed; top: -5vh; left: 83.3973vw; font-size: 11.6063px; opacity: 0.308183; pointer-events: none; z-index: 9999; transform: translate(0px, 76.0998vh);">❆</div><div style="position: fixed; top: -5vh; left: 90.6178vw; font-size: 21.9827px; opacity: 0.313733; pointer-events: none; z-index: 9999; transform: translate(0px, 75.4893vh);">❆</div><div style="position: fixed; top: -5vh; left: 95.272vw; font-size: 10.2837px; opacity: 0.330467; pointer-events: none; z-index: 9999; transform: translate(0px, 73.6487vh);">❆</div><div style="position: fixed; top: -5vh; left: 10.654vw; font-size: 8.45318px; opacity: 0.33595; pointer-events: none; z-index: 9999; transform: translate(0px, 73.0455vh);">❆</div><div style="position: fixed; top: -5vh; left: 42.5849vw; font-size: 20.9782px; opacity: 0.3443; pointer-events: none; z-index: 9999; transform: translate(0px, 72.127vh);">❆</div><div style="position: fixed; top: -5vh; left: 60.647vw; font-size: 20.8358px; opacity: 0.34985; pointer-events: none; z-index: 9999; transform: translate(0px, 71.5165vh);">❆</div><div style="position: fixed; top: -5vh; left: 54.113vw; font-size: 13.1764px; opacity: 0.3582; pointer-events: none; z-index: 9999; transform: translate(0px, 70.598vh);">❆</div><div style="position: fixed; top: -5vh; left: 32.801vw; font-size: 23.2813px; opacity: 0.36375; pointer-events: none; z-index: 9999; transform: translate(0px, 69.9875vh);">❆</div><div style="position: fixed; top: -5vh; left: 56.1321vw; font-size: 17.744px; opacity: 0.377633; pointer-events: none; z-index: 9999; transform: translate(0px, 68.4603vh);">❆</div><div style="position: fixed; top: -5vh; left: 68.7849vw; font-size: 27.2529px; opacity: 0.3832; pointer-events: none; z-index: 9999; transform: translate(0px, 67.848vh);">❆</div><div style="position: fixed; top: -5vh; left: 80.1064vw; font-size: 9.01341px; opacity: 0.38875; pointer-events: none; z-index: 9999; transform: translate(0px, 67.2375vh);">❆</div><div style="position: fixed; top: -5vh; left: 47.5001vw; font-size: 13.7282px; opacity: 0.405433; pointer-events: none; z-index: 9999; transform: translate(0px, 65.4023vh);">❆</div><div style="position: fixed; top: -5vh; left: 35.4876vw; font-size: 12.7301px; opacity: 0.41375; pointer-events: none; z-index: 9999; transform: translate(0px, 64.4875vh);">❆</div><div style="position: fixed; top: -5vh; left: 39.1986vw; font-size: 27.3445px; opacity: 0.4221; pointer-events: none; z-index: 9999; transform: translate(0px, 63.569vh);">❆</div><div style="position: fixed; top: -5vh; left: 59.1066vw; font-size: 26.8989px; opacity: 0.430467; pointer-events: none; z-index: 9999; transform: translate(0px, 62.6487vh);">❆</div><div style="position: fixed; top: -5vh; left: 19.849vw; font-size: 17.4428px; opacity: 0.438767; pointer-events: none; z-index: 9999; transform: translate(0px, 61.7357vh);">❆</div><div style="position: fixed; top: -5vh; left: 11.7494vw; font-size: 12.2724px; opacity: 0.444317; pointer-events: none; z-index: 9999; transform: translate(0px, 61.1252vh);">❆</div><div style="position: fixed; top: -5vh; left: 3.23766vw; font-size: 15.7308px; opacity: 0.449883; pointer-events: none; z-index: 9999; transform: translate(0px, 60.5128vh);">❆</div><div style="position: fixed; top: -5vh; left: 55.9814vw; font-size: 16.1451px; opacity: 0.455433; pointer-events: none; z-index: 9999; transform: translate(0px, 59.9023vh);">❆</div><div style="position: fixed; top: -5vh; left: 37.6067vw; font-size: 9.71244px; opacity: 0.46655; pointer-events: none; z-index: 9999; transform: translate(0px, 58.6795vh);">❆</div><div style="position: fixed; top: -5vh; left: 48.0346vw; font-size: 27.8301px; opacity: 0.474883; pointer-events: none; z-index: 9999; transform: translate(0px, 57.7628vh);">❆</div><div style="position: fixed; top: -5vh; left: 39.0132vw; font-size: 16.5687px; opacity: 0.48045; pointer-events: none; z-index: 9999; transform: translate(0px, 57.1505vh);">❆</div><div style="position: fixed; top: -5vh; left: 91.0078vw; font-size: 19.302px; opacity: 0.494333; pointer-events: none; z-index: 9999; transform: translate(0px, 55.6233vh);">❆</div><div style="position: fixed; top: -5vh; left: 84.5658vw; font-size: 12.6315px; opacity: 0.499883; pointer-events: none; z-index: 9999; transform: translate(0px, 55.0128vh);">❆</div><div style="position: fixed; top: -5vh; left: 3.00923vw; font-size: 16.6576px; opacity: 0.508233; pointer-events: none; z-index: 9999; transform: translate(0px, 54.0943vh);">❆</div><div style="position: fixed; top: -5vh; left: 99.0744vw; font-size: 16.5043px; opacity: 0.513767; pointer-events: none; z-index: 9999; transform: translate(0px, 53.4857vh);">❆</div><div style="position: fixed; top: -5vh; left: 84.2351vw; font-size: 10.1431px; opacity: 0.530467; pointer-events: none; z-index: 9999; transform: translate(0px, 51.6487vh);">❆</div><div style="position: fixed; top: -5vh; left: 76.8301vw; font-size: 11.5374px; opacity: 0.538783; pointer-events: none; z-index: 9999; transform: translate(0px, 50.7338vh);">❆</div><div style="position: fixed; top: -5vh; left: 22.616vw; font-size: 24.1444px; opacity: 0.547117; pointer-events: none; z-index: 9999; transform: translate(0px, 49.8172vh);">❆</div><div style="position: fixed; top: -5vh; left: 68.1137vw; font-size: 26.3706px; opacity: 0.552683; pointer-events: none; z-index: 9999; transform: translate(0px, 49.2048vh);">❆</div><div style="position: fixed; top: -5vh; left: 24.3845vw; font-size: 12.137px; opacity: 0.561; pointer-events: none; z-index: 9999; transform: translate(0px, 48.29vh);">❆</div><div style="position: fixed; top: -5vh; left: 11.7415vw; font-size: 12.5029px; opacity: 0.566567; pointer-events: none; z-index: 9999; transform: translate(0px, 47.6777vh);">❆</div><div style="position: fixed; top: -5vh; left: 11.1513vw; font-size: 23.0839px; opacity: 0.5749; pointer-events: none; z-index: 9999; transform: translate(0px, 46.761vh);">❆</div><div style="position: fixed; top: -5vh; left: 52.6664vw; font-size: 15.9466px; opacity: 0.580467; pointer-events: none; z-index: 9999; transform: translate(0px, 46.1487vh);">❆</div><div style="position: fixed; top: -5vh; left: 54.9965vw; font-size: 19.972px; opacity: 0.59435; pointer-events: none; z-index: 9999; transform: translate(0px, 44.6215vh);">❆</div><div style="position: fixed; top: -5vh; left: 64.8383vw; font-size: 18.3897px; opacity: 0.602683; pointer-events: none; z-index: 9999; transform: translate(0px, 43.7048vh);">❆</div><div style="position: fixed; top: -5vh; left: 30.1014vw; font-size: 8.10048px; opacity: 0.60825; pointer-events: none; z-index: 9999; transform: translate(0px, 43.0925vh);">❆</div><div style="position: fixed; top: -5vh; left: 68.1178vw; font-size: 11.1043px; opacity: 0.616583; pointer-events: none; z-index: 9999; transform: translate(0px, 42.1758vh);">❆</div><div style="position: fixed; top: -5vh; left: 20.0736vw; font-size: 13.824px; opacity: 0.624917; pointer-events: none; z-index: 9999; transform: translate(0px, 41.2592vh);">❆</div><div style="position: fixed; top: -5vh; left: 28.1695vw; font-size: 14.7757px; opacity: 0.63325; pointer-events: none; z-index: 9999; transform: translate(0px, 40.3425vh);">❆</div><div style="position: fixed; top: -5vh; left: 6.85435vw; font-size: 18.8036px; opacity: 0.6388; pointer-events: none; z-index: 9999; transform: translate(0px, 39.732vh);">❆</div><div style="position: fixed; top: -5vh; left: 62.8451vw; font-size: 19.9821px; opacity: 0.6527; pointer-events: none; z-index: 9999; transform: translate(0px, 38.203vh);">❆</div><div style="position: fixed; top: -5vh; left: 2.73785vw; font-size: 13.9133px; opacity: 0.65825; pointer-events: none; z-index: 9999; transform: translate(0px, 37.5925vh);">❆</div><div style="position: fixed; top: -5vh; left: 48.916vw; font-size: 21.9571px; opacity: 0.663817; pointer-events: none; z-index: 9999; transform: translate(0px, 36.9802vh);">❆</div><div style="position: fixed; top: -5vh; left: 56.2438vw; font-size: 18.9424px; opacity: 0.677733; pointer-events: none; z-index: 9999; transform: translate(0px, 35.4493vh);">❆</div><div style="position: fixed; top: -5vh; left: 87.8582vw; font-size: 23.3781px; opacity: 0.683283; pointer-events: none; z-index: 9999; transform: translate(0px, 34.8388vh);">❆</div><div style="position: fixed; top: -5vh; left: 44.3332vw; font-size: 20.4517px; opacity: 0.6916; pointer-events: none; z-index: 9999; transform: translate(0px, 33.924vh);">❆</div><div style="position: fixed; top: -5vh; left: 42.8768vw; font-size: 13.5931px; opacity: 0.697183; pointer-events: none; z-index: 9999; transform: translate(0px, 33.3098vh);">❆</div><div style="position: fixed; top: -5vh; left: 55.3068vw; font-size: 26.6303px; opacity: 0.711033; pointer-events: none; z-index: 9999; transform: translate(0px, 31.7863vh);">❆</div><div style="position: fixed; top: -5vh; left: 67.0959vw; font-size: 10.3807px; opacity: 0.71955; pointer-events: none; z-index: 9999; transform: translate(0px, 30.8495vh);">❆</div><div style="position: fixed; top: -5vh; left: 15.2624vw; font-size: 25.2566px; opacity: 0.724933; pointer-events: none; z-index: 9999; transform: translate(0px, 30.2573vh);">❆</div><div style="position: fixed; top: -5vh; left: 26.1801vw; font-size: 20.0572px; opacity: 0.733283; pointer-events: none; z-index: 9999; transform: translate(0px, 29.3388vh);">❆</div><div style="position: fixed; top: -5vh; left: 70.7545vw; font-size: 12.2441px; opacity: 0.741617; pointer-events: none; z-index: 9999; transform: translate(0px, 28.4222vh);">❆</div><div style="position: fixed; top: -5vh; left: 85.1076vw; font-size: 26.5485px; opacity: 0.749933; pointer-events: none; z-index: 9999; transform: translate(0px, 27.5073vh);">❆</div><div style="position: fixed; top: -5vh; left: 69.8342vw; font-size: 13.2048px; opacity: 0.758317; pointer-events: none; z-index: 9999; transform: translate(0px, 26.5852vh);">❆</div><div style="position: fixed; top: -5vh; left: 28.0222vw; font-size: 14.9883px; opacity: 0.763833; pointer-events: none; z-index: 9999; transform: translate(0px, 25.9783vh);">❆</div><div style="position: fixed; top: -5vh; left: 33.4236vw; font-size: 24.8595px; opacity: 0.777733; pointer-events: none; z-index: 9999; transform: translate(0px, 24.4493vh);">❆</div><div style="position: fixed; top: -5vh; left: 65.2459vw; font-size: 14.4648px; opacity: 0.783283; pointer-events: none; z-index: 9999; transform: translate(0px, 23.8388vh);">❆</div><div style="position: fixed; top: -5vh; left: 48.8094vw; font-size: 24.7961px; opacity: 0.791633; pointer-events: none; z-index: 9999; transform: translate(0px, 22.9203vh);">❆</div><div style="position: fixed; top: -5vh; left: 29.4993vw; font-size: 15.725px; opacity: 0.797167; pointer-events: none; z-index: 9999; transform: translate(0px, 22.3117vh);">❆</div><div style="position: fixed; top: -5vh; left: 6.96155vw; font-size: 13.4947px; opacity: 0.811083; pointer-events: none; z-index: 9999; transform: translate(0px, 20.7808vh);">❆</div><div style="position: fixed; top: -5vh; left: 39.9852vw; font-size: 9.90919px; opacity: 0.819533; pointer-events: none; z-index: 9999; transform: translate(0px, 19.8513vh);">❆</div><div style="position: fixed; top: -5vh; left: 51.7918vw; font-size: 12.1459px; opacity: 0.82495; pointer-events: none; z-index: 9999; transform: translate(0px, 19.2555vh);">❆</div><div style="position: fixed; top: -5vh; left: 34.9141vw; font-size: 12.4492px; opacity: 0.8333; pointer-events: none; z-index: 9999; transform: translate(0px, 18.337vh);">❆</div><div style="position: fixed; top: -5vh; left: 17.2913vw; font-size: 10.1803px; opacity: 0.841633; pointer-events: none; z-index: 9999; transform: translate(0px, 17.4203vh);">❆</div><div style="position: fixed; top: -5vh; left: 97.2425vw; font-size: 12.4378px; opacity: 0.849967; pointer-events: none; z-index: 9999; transform: translate(0px, 16.5037vh);">❆</div><div style="position: fixed; top: -5vh; left: 46.7894vw; font-size: 21.0092px; opacity: 0.855517; pointer-events: none; z-index: 9999; transform: translate(0px, 15.8932vh);">❆</div><div style="position: fixed; top: -5vh; left: 10.5484vw; font-size: 27.2181px; opacity: 0.869417; pointer-events: none; z-index: 9999; transform: translate(0px, 14.3642vh);">❆</div><div style="position: fixed; top: -5vh; left: 96.1742vw; font-size: 8.90756px; opacity: 0.874967; pointer-events: none; z-index: 9999; transform: translate(0px, 13.7537vh);">❆</div><div style="position: fixed; top: -5vh; left: 11.9684vw; font-size: 25.6547px; opacity: 0.8833; pointer-events: none; z-index: 9999; transform: translate(0px, 12.837vh);">❆</div><div style="position: fixed; top: -5vh; left: 57.2691vw; font-size: 25.6832px; opacity: 0.894433; pointer-events: none; z-index: 9999; transform: translate(0px, 11.6123vh);">❆</div><div style="position: fixed; top: -5vh; left: 80.8483vw; font-size: 12.6558px; opacity: 0.902767; pointer-events: none; z-index: 9999; transform: translate(0px, 10.6957vh);">❆</div><div style="position: fixed; top: -5vh; left: 17.1788vw; font-size: 20.3582px; opacity: 0.908317; pointer-events: none; z-index: 9999; transform: translate(0px, 10.0852vh);">❆</div><div style="position: fixed; top: -5vh; left: 60.0179vw; font-size: 24.8589px; opacity: 0.91665; pointer-events: none; z-index: 9999; transform: translate(0px, 9.1685vh);">❆</div><div style="position: fixed; top: -5vh; left: 17.8578vw; font-size: 23.0527px; opacity: 0.924967; pointer-events: none; z-index: 9999; transform: translate(0px, 8.25367vh);">❆</div><div style="position: fixed; top: -5vh; left: 63.7003vw; font-size: 11.8029px; opacity: 0.933333; pointer-events: none; z-index: 9999; transform: translate(0px, 7.33333vh);">❆</div><div style="position: fixed; top: -5vh; left: 35.793vw; font-size: 18.1855px; opacity: 0.941667; pointer-events: none; z-index: 9999; transform: translate(0px, 6.41667vh);">❆</div><div style="position: fixed; top: -5vh; left: 22.5396vw; font-size: 21.1836px; opacity: 0.95; pointer-events: none; z-index: 9999; transform: translate(0px, 5.5vh);">❆</div><div style="position: fixed; top: -5vh; left: 77.817vw; font-size: 25.334px; opacity: 0.958317; pointer-events: none; z-index: 9999; transform: translate(0px, 4.58517vh);">❆</div><div style="position: fixed; top: -5vh; left: 13.983vw; font-size: 9.99332px; opacity: 0.96665; pointer-events: none; z-index: 9999; transform: translate(0px, 3.6685vh);">❆</div><div style="position: fixed; top: -5vh; left: 68.9474vw; font-size: 16.7776px; opacity: 0.974983; pointer-events: none; z-index: 9999; transform: translate(0px, 2.75183vh);">❆</div><div style="position: fixed; top: -5vh; left: 79.1293vw; font-size: 21.1643px; opacity: 0.983333; pointer-events: none; z-index: 9999; transform: translate(0px, 1.83333vh);">❆</div><div style="position: fixed; top: -5vh; left: 15.2114vw; font-size: 8.45042px; opacity: 0.991667; pointer-events: none; z-index: 9999; transform: translate(0px, 0.916667vh);">❆</div><div style="position: fixed; top: -5vh; left: 77.5831vw; font-size: 19.5604px; opacity: 1; pointer-events: none; z-index: 9999; transform: translate(0px, 0vh);">❆</div><div style="position: fixed; top: -5vh; left: 97.0997vw; font-size: 27.53px; opacity: 0.150095; pointer-events: none; z-index: 9999;">❆</div></body></html>
